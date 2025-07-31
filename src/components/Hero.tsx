@@ -29,9 +29,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </div>
             
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
-              <span className="text-blue-600">Rapid Tech</span>
-              <br />
-              <span className="text-purple-600">Solutions</span>
+              Rapid Tech Solutions
             </h1>
             
             <p className="text-xl sm:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
