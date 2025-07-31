@@ -1,150 +1,175 @@
 import React from 'react';
-import { ExternalLink, Github, Cpu, Globe, Zap } from 'lucide-react';
+import { CheckCircle, ArrowRight, Cpu, Cloud, Shield, Zap } from 'lucide-react';
 
 const Projects: React.FC = () => {
-  const projects = [
+  const capabilities = [
     {
-      title: "IoT Sensor Network",
-      description: "Embedded C project for a distributed sensor network with real-time data collection and wireless communication.",
-      technologies: ["C", "Microcontrollers", "Wireless", "Real-time"],
-      category: "Embedded",
-      image: "https://images.pexels.com/photos/159201/circuit-circuit-board-resistor-computer-159201.jpeg?auto=compress&cs=tinysrgb&w=800",
-      githubUrl: "#",
-      liveUrl: "#",
-      featured: true
+      icon: <Cpu className="w-6 h-6" />,
+      title: "Embedded Systems Expertise",
+      items: [
+        "ESP32, RTOS, Embedded C development",
+        "Python integration for system control",
+        "SPI, I2C, MQTT protocol implementation",
+        "Work within tight RAM constraints",
+        "Hardware family migration support"
+      ]
     },
     {
-      title: "React Portfolio Website",
-      description: "Modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS featuring smooth animations.",
-      technologies: ["React", "TypeScript", "Tailwind CSS", "Responsive"],
-      category: "Frontend",
-      image: "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=800",
-      githubUrl: "#",
-      liveUrl: "#",
-      featured: true
+      icon: <Cloud className="w-6 h-6" />,
+      title: "IoT & Cloud Integration",
+      items: [
+        "Migration from Google IoT to AWS IoT",
+        "240V mains data measurement and collection",
+        "Telemetry systems for poor signal conditions",
+        "Cloud-to-device communication protocols",
+        "Edge computing implementations"
+      ]
     },
     {
-      title: "Data Acquisition System",
-      description: "High-performance embedded system for industrial data acquisition with custom protocols and error handling.",
-      technologies: ["C", "Protocols", "Data Processing", "Industrial"],
-      category: "Embedded",
-      image: "https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg?auto=compress&cs=tinysrgb&w=800",
-      githubUrl: "#",
-      liveUrl: "#",
-      featured: false
+      icon: <Shield className="w-6 h-6" />,
+      title: "High-Reliability Systems",
+      items: [
+        "Mission-critical firmware development",
+        "Event-driven real-time systems with QP/C",
+        "CAN, CANopen, UART communication",
+        "Fault detection and recovery mechanisms",
+        "Safety-critical application development"
+      ]
     },
     {
-      title: "Interactive Dashboard",
-      description: "Modern web dashboard for monitoring embedded systems with real-time data visualization and controls.",
-      technologies: ["React", "Charts", "WebSockets", "API Integration"],
-      category: "Frontend",
-      image: "https://images.pexels.com/photos/590020/pexels-photo-590020.jpeg?auto=compress&cs=tinysrgb&w=800",
-      githubUrl: "#",
-      liveUrl: "#",
-      featured: false
+      icon: <Zap className="w-6 h-6" />,
+      title: "Development & Operations",
+      items: [
+        "Build system refactoring and GitLab CI/CD",
+        "Automated regression testing frameworks",
+        "Java simulation for synthetic testing",
+        "C++ maintenance software development",
+        "24/7 production support and monitoring"
+      ]
     }
   ];
 
-  const ProjectCard: React.FC<{ project: typeof projects[0] }> = ({ project }) => (
-    <div className={`bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 ${project.featured ? 'lg:col-span-2' : ''}`}>
-      <div className="relative">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-48 object-cover"
-        />
-        <div className="absolute top-4 left-4">
-          <span className={`px-3 py-1 text-xs font-semibold rounded-full ${
-            project.category === 'Embedded' 
-              ? 'bg-blue-100 text-blue-800' 
-              : 'bg-purple-100 text-purple-800'
-          }`}>
-            {project.category}
-          </span>
-        </div>
-        {project.featured && (
-          <div className="absolute top-4 right-4">
-            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
-              Featured
-            </span>
-          </div>
-        )}
-      </div>
-      
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-gray-900 mb-3">{project.title}</h3>
-        <p className="text-gray-600 mb-4 leading-relaxed">{project.description}</p>
-        
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.technologies.map((tech, index) => (
-            <span
-              key={index}
-              className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-        
-        <div className="flex items-center space-x-4">
-          <a
-            href={project.githubUrl}
-            className="flex items-center text-gray-600 hover:text-gray-900 transition-colors duration-200"
-          >
-            <Github size={18} className="mr-2" />
-            <span className="text-sm">Code</span>
-          </a>
-          <a
-            href={project.liveUrl}
-            className="flex items-center text-blue-600 hover:text-blue-700 transition-colors duration-200"
-          >
-            <ExternalLink size={18} className="mr-2" />
-            <span className="text-sm">Live Demo</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  );
+  const processSteps = [
+    {
+      number: "01",
+      title: "Discovery & Analysis",
+      description: "We analyze your requirements, existing systems, and technical constraints to develop a comprehensive project roadmap."
+    },
+    {
+      number: "02",
+      title: "Architecture & Design",
+      description: "Create robust system architecture with detailed technical specifications, ensuring scalability and maintainability."
+    },
+    {
+      number: "03",
+      title: "Development & Testing",
+      description: "Implement solutions using best practices, with comprehensive testing including automated regression and hardware validation."
+    },
+    {
+      number: "04",
+      title: "Deployment & Support",
+      description: "Deploy systems with full documentation, team training, and ongoing support for production environments."
+    }
+  ];
 
   return (
     <section id="projects" className="py-20 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-            Featured Projects
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
+            Our Capabilities
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            A showcase of my work spanning embedded systems and frontend development
+            Comprehensive solutions spanning embedded systems, IoT integration, and high-reliability software development
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8 mb-12">
-          {projects.map((project, index) => (
-            <ProjectCard key={index} project={project} />
+        <div className="grid lg:grid-cols-2 gap-8 mb-20">
+          {capabilities.map((capability, index) => (
+            <div
+              key={index}
+              className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8 hover:shadow-lg transition-shadow duration-300"
+            >
+              <div className="flex items-center mb-6">
+                <div className="p-3 bg-blue-100 text-blue-600 rounded-lg mr-4">
+                  {capability.icon}
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">{capability.title}</h3>
+              </div>
+              <div className="space-y-3">
+                {capability.items.map((item, itemIndex) => (
+                  <div key={itemIndex} className="flex items-start space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
 
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 text-center">
-          <div className="flex justify-center items-center space-x-4 mb-6">
-            <div className="p-3 bg-blue-100 rounded-lg">
-              <Cpu className="w-6 h-6 text-blue-600" />
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-white mb-20">
+          <div className="text-center mb-8">
+            <h3 className="text-2xl font-bold mb-4">Featured Success Story</h3>
+            <p className="text-blue-100 text-lg">Real-time software for warehouse goods-picking robots</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Technical Implementation</h4>
+              <div className="space-y-2 text-blue-100">
+                <p>• High-reliability firmware using Embedded C</p>
+                <p>• Event-driven real-time system with QP/C framework</p>
+                <p>• Mass deployment across entire robot fleet</p>
+                <p>• Driver logic for actuators and sensors</p>
+                <p>• CAN, CANopen, UART communication protocols</p>
+              </div>
             </div>
-            <div className="p-3 bg-purple-100 rounded-lg">
-              <Globe className="w-6 h-6 text-purple-600" />
-            </div>
-            <div className="p-3 bg-green-100 rounded-lg">
-              <Zap className="w-6 h-6 text-green-600" />
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Support & Maintenance</h4>
+              <div className="space-y-2 text-blue-100">
+                <p>• Synthetic testing with Java simulation</p>
+                <p>• Automated regression testing framework</p>
+                <p>• C++ maintenance software development</p>
+                <p>• 24/7 production support and monitoring</p>
+                <p>• Hardware fault investigation and software fixes</p>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div className="mb-16">
+          <h3 className="text-3xl font-bold text-gray-900 text-center mb-12">Our Process</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {processSteps.map((step, index) => (
+              <div key={index} className="text-center">
+                <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
+                  {step.number}
+                </div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-3">{step.title}</h4>
+                <p className="text-gray-600 text-sm leading-relaxed">{step.description}</p>
+                {index < processSteps.length - 1 && (
+                  <div className="hidden lg:block absolute top-8 left-full w-8">
+                    <ArrowRight className="w-6 h-6 text-gray-400 mx-auto" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-gray-50 rounded-2xl p-8 text-center">
           <h3 className="text-2xl font-bold text-gray-900 mb-4">
-            More Projects Coming Soon
+            Ready to Start Your Project?
           </h3>
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-            I'm constantly working on new projects that bridge embedded systems and web development. 
-            Stay tuned for more innovative solutions and creative implementations.
+            From concept to deployment, we provide end-to-end solutions for your embedded systems and IoT needs. 
+            Let's discuss how we can help bring your vision to life.
           </p>
-          <button className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors duration-200">
-            View All Projects
+          <button
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors duration-200"
+          >
+            Get Started Today
           </button>
         </div>
       </div>
