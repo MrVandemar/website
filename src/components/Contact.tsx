@@ -26,19 +26,19 @@ const Contact: React.FC = () => {
     {
       icon: <Mail className="w-6 h-6" />,
       title: "Email",
-      value: "your.email@example.com",
+      value: "r.terkovic@gmail.com",
       link: "mailto:your.email@example.com"
     },
     {
       icon: <Phone className="w-6 h-6" />,
       title: "Phone",
-      value: "+1 (555) 123-4567",
+      value: "+447736238107",
       link: "tel:+15551234567"
     },
     {
       icon: <MapPin className="w-6 h-6" />,
       title: "Location",
-      value: "Your City, Country",
+      value: "London, UK",
       link: "#"
     }
   ];
