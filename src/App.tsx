@@ -6,7 +6,7 @@ function App() {
       <main className="mx-auto max-w-5xl px-4 py-16">
         <header className="mb-16 text-center">
           <h1 className="text-3xl font-semibold">Hello World!</h1>
-          <p className="mt-2 text-neutral-600"> I am Richard Terkovic I want to share things that bring me joy</p>
+          <p className="mt-2 text-neutral-600"> I am Richard Terkovic and I want to share things that bring me joy.</p>
         </header>
 
         <section id="analog">
