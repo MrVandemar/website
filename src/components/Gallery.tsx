@@ -1,20 +1,35 @@
 import { useEffect, useState } from 'react';
 
-// Drop .jpg/.jpeg/.png/.webp files into src/assets/analog/ and they show up here.
-const photos = Object.entries(
-  import.meta.glob('../assets/analog/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
-    eager: true,
-    import: 'default',
-  }) as Record<string, string>
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, src]) => ({ src, name: path.split('/').pop()!.replace(/\.[^.]+$/, '') }));
+// Photos live on the web server, not in this repo.
+// The folder must contain a photos.json listing the files, e.g. ["roll1-01.jpg", "roll1-02.jpg"].
+const PHOTOS_URL = (import.meta.env.VITE_PHOTOS_URL ?? '/photos/analog').replace(/\/$/, '');
+
+type Photo = { src: string; name: string };
 
 function Gallery() {
+  const [photos, setPhotos] = useState<Photo[] | null>(null);
+  const [error, setError] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
-    if (open === null) return;
+    fetch(`${PHOTOS_URL}/photos.json`)
+      .then((r) => {
+        if (!r.ok) throw new Error(r.statusText);
+        return r.json() as Promise<string[]>;
+      })
+      .then((files) =>
+        setPhotos(
+          files.map((file) => ({
+            src: `${PHOTOS_URL}/${encodeURIComponent(file)}`,
+            name: file.replace(/\.[^.]+$/, ''),
+          }))
+        )
+      )
+      .catch(() => setError(true));
+  }, []);
+
+  useEffect(() => {
+    if (open === null || !photos) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(null);
       if (e.key === 'ArrowRight') setOpen((i) => (i! + 1) % photos.length);
@@ -22,10 +37,16 @@ function Gallery() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [open, photos]);
 
+  if (error) {
+    return <p className="text-neutral-500">Couldn't load photos.</p>;
+  }
+  if (photos === null) {
+    return <p className="text-neutral-500">Loading…</p>;
+  }
   if (photos.length === 0) {
-    return <p className="text-neutral-500">No photos yet — add some to src/assets/analog/.</p>;
+    return <p className="text-neutral-500">No photos yet.</p>;
   }
 
   return (
