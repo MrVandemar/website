@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
@@ -14,9 +14,6 @@ const Footer: React.FC = () => {
               robust software solutions that power your business.
             </p>
             <div className="space-y-2">
-              <p className="text-sm text-gray-400">
-                <strong className="text-white">Founder:</strong> Richard Terkovic
-              </p>
               <p className="text-sm text-gray-400">
                 Embedded Systems & Software Development Consultant
               </p>
@@ -38,26 +35,6 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
             <div className="space-y-3 text-gray-400">
-              <div className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
-                <div className="text-sm">
-                  <p>71-75 Shelton Street</p>
-                  <p>Covent Garden, London</p>
-                  <p>WC2H 9JQ</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 flex-shrink-0" />
-                <a href="tel:+447736238107" className="text-sm hover:text-white transition-colors">
-                  +44 7736 238107
-                </a>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 flex-shrink-0" />
-                <a href="mailto:r.terkovic@gmail.com" className="text-sm hover:text-white transition-colors">
-                  r.terkovic@gmail.com
-                </a>
-              </div>
               <div className="flex items-center space-x-2">
                 <Clock className="w-4 h-4 flex-shrink-0" />
                 <span className="text-sm">Mon-Fri: 9:00-18:00</span>

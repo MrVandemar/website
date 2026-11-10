@@ -42,15 +42,15 @@ const About: React.FC = () => {
                 <User className="w-8 h-8 text-blue-600" />
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-gray-900">Richard Terkovic</h3>
-                <p className="text-lg text-gray-600">Founder & Lead Consultant</p>
+                <h3 className="text-2xl font-bold text-gray-900">Who We Are</h3>
+                <p className="text-lg text-gray-600">Embedded & IoT Software Consultancy</p>
               </div>
             </div>
             
             <div className="space-y-4 text-gray-700 leading-relaxed">
               <p className="text-lg">
                 With over a decade of experience in embedded systems and software development, 
-                Richard Terkovic founded Rapid Tech Solutions to bridge the gap between complex 
+                Rapid Tech Solutions was founded to bridge the gap between complex 
                 technical requirements and practical business solutions.
               </p>
               <p>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, X, Phone, Mail } from 'lucide-react';
+import { Menu, X, Mail } from 'lucide-react';
 
 interface HeaderProps {
   activeSection: string;
@@ -54,20 +54,13 @@ const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => {
 
           {/* Contact Info */}
           <div className="hidden lg:flex items-center space-x-4">
-            <a
-              href="tel:+447736238107"
-              className="flex items-center text-sm text-gray-600 hover:text-blue-600 transition-colors duration-200"
-            >
-              <Phone size={16} className="mr-1" />
-              +44 7736 238107
-            </a>
-            <a
-              href="mailto:r.terkovic@gmail.com"
+            <button
+              onClick={() => handleNavClick('contact')}
               className="flex items-center text-sm text-gray-600 hover:text-blue-600 transition-colors duration-200"
             >
               <Mail size={16} className="mr-1" />
               Contact
-            </a>
+            </button>
           </div>
 
           {/* Mobile menu button */}
@@ -98,22 +91,6 @@ const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => {
                   {item.label}
                 </button>
               ))}
-              <div className="pt-4 border-t border-gray-200">
-                <a
-                  href="tel:+447736238107"
-                  className="flex items-center px-3 py-2 text-gray-600 hover:text-blue-600 transition-colors duration-200"
-                >
-                  <Phone size={16} className="mr-2" />
-                  +44 7736 238107
-                </a>
-                <a
-                  href="mailto:r.terkovic@gmail.com"
-                  className="flex items-center px-3 py-2 text-gray-600 hover:text-blue-600 transition-colors duration-200"
-                >
-                  <Mail size={16} className="mr-2" />
-                  r.terkovic@gmail.com
-                </a>
-              </div>
             </div>
           </div>
         )}

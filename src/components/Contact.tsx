@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
+import { Clock, Send, CheckCircle } from 'lucide-react';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = React.useState({
@@ -25,32 +25,10 @@ const Contact: React.FC = () => {
 
   const contactInfo = [
     {
-      icon: <MapPin className="w-6 h-6" />,
-      title: "Business Address",
-      value: "71-75 Shelton Street",
-      subtitle: "Covent Garden, London, WC2H 9JQ",
-      link: "https://maps.google.com/?q=71-75+Shelton+Street,+Covent+Garden,+London,+WC2H+9JQ"
-    },
-    {
-      icon: <Phone className="w-6 h-6" />,
-      title: "Phone",
-      value: "+44 7736 238107",
-      subtitle: "Available for consultations",
-      link: "tel:+447736238107"
-    },
-    {
-      icon: <Mail className="w-6 h-6" />,
-      title: "Email",
-      value: "r.terkovic@gmail.com",
-      subtitle: "Primary contact method",
-      link: "mailto:r.terkovic@gmail.com"
-    },
-    {
       icon: <Clock className="w-6 h-6" />,
       title: "Business Hours",
       value: "Mon - Fri: 9:00 - 18:00",
-      subtitle: "Emergency support available 24/7",
-      link: "#"
+      subtitle: "Emergency support available 24/7"
     }
   ];
 
@@ -71,7 +49,7 @@ const Contact: React.FC = () => {
             Contact Rapid Tech Solutions
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to discuss your embedded systems project? Get in touch with Richard Terkovic 
+            Ready to discuss your embedded systems project? Get in touch 
             for expert consulting and development services.
           </p>
         </div>
@@ -90,11 +68,10 @@ const Contact: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid gap-6">
               {contactInfo.map((info, index) => (
-                <a
+                <div
                   key={index}
-                  href={info.link}
                   className="block p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 group"
                 >
                   <div className="flex items-start space-x-4">
@@ -107,7 +84,7 @@ const Contact: React.FC = () => {
                       <p className="text-gray-600 text-sm">{info.subtitle}</p>
                     </div>
                   </div>
-                </a>
+                </div>
               ))}
             </div>
 
@@ -127,7 +104,7 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <div id="contact-form" className="bg-white rounded-2xl p-8 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-900 mb-6">
               Start Your Project
             </h3>
@@ -228,14 +205,14 @@ const Contact: React.FC = () => {
           <h3 className="text-2xl font-bold mb-4">Emergency Support Available</h3>
           <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
             For critical production issues or urgent technical support, we provide 24/7 emergency assistance. 
-            Call us directly for immediate response to system failures or critical bugs.
+            Send us a message for a rapid response to system failures or critical bugs.
           </p>
           <a
-            href="tel:+447736238107"
+            href="#contact-form"
             className="inline-flex items-center px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors duration-200"
           >
-            <Phone className="w-5 h-5 mr-2" />
-            +44 7736 238107
+            <Send className="w-5 h-5 mr-2" />
+            Request Urgent Support
           </a>
         </div>
       </div>
