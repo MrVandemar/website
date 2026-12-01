@@ -76,7 +76,19 @@ function Gallery() {
           <img
             src={photos[open].src}
             alt={photos[open].name}
-            className="max-h-full max-w-full object-contain"
+            onClick={(e) => {
+              // Don't let this click reach the overlay behind it (which would close the lightbox).
+              e.stopPropagation();
+              // Work out whether the click was on the left or right half of the picture.
+              const rect = e.currentTarget.getBoundingClientRect();
+              const clickedLeft = e.clientX - rect.left < rect.width / 2;
+              if (clickedLeft) {
+                setOpen((i) => (i! - 1 + photos.length) % photos.length);
+              } else {
+                setOpen((i) => (i! + 1) % photos.length);
+              }
+            }}
+            className="max-h-full max-w-full object-contain cursor-pointer"
           />
         </div>
       )}
