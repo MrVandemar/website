@@ -21,7 +21,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Daily Budget Notification',
-    description: 'This is a script ran by crond service, which finds out how much money I can spend today. It uses a an api of a bank agregator to get the data; and NTFY to send a notification to my phone.',
+    description: 'This is a script ran by crond service, which finds out how much money I can spend today. It uses an api of a bank agregator to get the data; and NTFY to send a notification to my phone.',
     link: 'https://github.com/MrVandemar/bankapi',
   },
 ];
