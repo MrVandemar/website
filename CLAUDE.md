@@ -9,11 +9,12 @@ Personal portfolio site: React 18 + TypeScript + Vite + Tailwind CSS, with `luci
 ## Commands
 
 - `npm run dev` — Vite dev server on http://localhost:5173 (`.vscode/launch.json` has a Chrome debug config for it)
-- `npm run build` — production build to `dist/`
+- `npm run build` — type-check, then production build to `dist/` (fails on type errors)
+- `npm run typecheck` — type-check only (`tsc --noEmit`)
 - `npm run lint` — ESLint (flat config in `eslint.config.js`)
 - `npm run preview` — serve the built `dist/`
 
-There is no test suite. `vite build` does not type-check; run `npx tsc -p tsconfig.app.json --noEmit` to check types.
+There is no test suite.
 
 ## Architecture
 

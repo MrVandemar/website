@@ -8,10 +8,15 @@ function Projects() {
   return (
     <ul className="grid gap-6 sm:grid-cols-2">
       {projects.map((project) => (
-        <li key={project.title} className="border border-neutral-200 p-6">
+        <li
+          key={project.title}
+          // fill box with colour
+          className="relative border border-neutral-200 p-6 transition-colors hover:bg-accent-hover focus-within:bg-accent-hover active:bg-accent-click"
+        >
           <h3 className="font-medium">
             {project.link ? (
-              <a href={project.link} className="hover:underline">
+              // the whole box is a link
+              <a href={project.link} className="hover:underline after:absolute after:inset-0">
                 {project.title}
               </a>
             ) : (

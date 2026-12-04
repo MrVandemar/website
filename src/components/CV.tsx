@@ -46,7 +46,7 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
   );
 }
 
-function CV() {
+function CVPage() {
   return (
     <div className="space-y-12">
       <Timeline heading="Experience" entries={experience} />
@@ -68,4 +68,4 @@ function CV() {
   );
 }
 
-export default CV;
+export default CVPage;

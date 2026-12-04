@@ -13,6 +13,10 @@ const sections = [
 // Separate pages. Each lives at #/<id> (e.g. #/cv), so it works on any static server, refresh included.
 const pages = [{ id: 'cv', title: 'CV', content: <CV /> }];
 
+// fill top navigation with colour
+const navLink =
+  'block px-4 py-1 transition-colors hover:bg-accent-hover hover:text-neutral-900 focus-visible:bg-accent-hover active:bg-accent-click';
+
 // Keeps track of the part of the URL after '#'.
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -40,15 +44,15 @@ function App() {
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       <nav className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
-        <ul className="mx-auto flex max-w-5xl justify-center gap-8 px-4 py-4 text-sm">
+        <ul className="mx-auto flex max-w-5xl justify-center gap-2 px-4 py-3 text-sm">
           <li>
-            <a href="#" className={page ? 'text-neutral-600 hover:text-neutral-900' : 'text-neutral-900'}>
+            <a href="#" className={`${navLink} ${page ? 'text-neutral-600' : 'text-neutral-900'}`}>
               Home
             </a>
           </li>
           {sections.map((section) => (
             <li key={section.id}>
-              <a href={`#${section.id}`} className="text-neutral-600 hover:text-neutral-900">
+              <a href={`#${section.id}`} className={`${navLink} text-neutral-600`}>
                 {section.title}
               </a>
             </li>
@@ -57,7 +61,7 @@ function App() {
             <li key={p.id}>
               <a
                 href={`#/${p.id}`}
-                className={page === p ? 'text-neutral-900' : 'text-neutral-600 hover:text-neutral-900'}
+                className={`${navLink} ${page === p ? 'text-neutral-900' : 'text-neutral-600'}`}
               >
                 {p.title}
               </a>
