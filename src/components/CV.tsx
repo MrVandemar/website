@@ -16,8 +16,8 @@ function withLinks(text: string) {
   });
 }
 
-// One group of entries (e.g. Experience). The date sits in a narrow left column on wider
-// screens and above the title on phones.
+// One group of entries (e.g. Experience). The date (and logo, if there is one) sits in a narrow
+// left column on wider screens and above the title on phones.
 function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] }) {
   if (entries.length === 0) return null;
 
@@ -27,7 +27,13 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
       <ul className="space-y-8 border-l border-neutral-200 pl-6">
         {entries.map((entry) => (
           <li key={entry.title + entry.place} className="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-6">
-            <p className="text-sm text-neutral-500">{entry.period}</p>
+            <div>
+              <p className="text-sm text-neutral-500">{entry.period}</p>
+              {entry.logo && (
+                // Never stretched: it fits inside an 8rem by 3.5rem box (the date column is 9rem wide).
+                <img src={entry.logo} alt={entry.place} className="mt-2 max-h-14 max-w-32 object-contain" />
+              )}
+            </div>
             <div>
               <p className="font-medium">{entry.title}</p>
               <p className="text-neutral-600">{entry.place}</p>
@@ -49,8 +55,6 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
 function CVPage() {
   return (
     <div className="space-y-12">
-      <Timeline heading="Experience" entries={experience} />
-      <Timeline heading="Education" entries={education} />
 
       {skills.length > 0 && (
         <div>
@@ -64,6 +68,11 @@ function CVPage() {
           </ul>
         </div>
       )}
+
+      <Timeline heading="Experience" entries={experience} />
+      <Timeline heading="Education" entries={education} />
+
+      
     </div>
   );
 }

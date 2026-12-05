@@ -3,6 +3,7 @@ export type CVEntry = {
   place: string; // company, school, ...
   period: string; // e.g. '2021 – now'
   points?: string[]; // optional: a few short bullet points. Links: '[link text](https://...)'
+  logo?: string; // optional: a picture shown under the dates. Put the file in public/logos/ and write '/logos/name.png'
 };
 
 
@@ -11,6 +12,7 @@ export const experience: CVEntry[] = [
     title: 'Team Lead, Software Engineer',
     place: 'Universal Instruments (Delta Electronics), Slovakia',
     period: '2025 – now',
+    logo: '/logos/UniversalInstruments.PNG',
     points: [
       'I joined the ranks as a software engineer, helping deliver on a massive task of rewriting\
       30 years old real time operating system.\
@@ -31,6 +33,7 @@ export const experience: CVEntry[] = [
     title: 'Senior Software Engineer',
     place: 'Measurable Energy, United Kingdom',
     period: '2023 – 2025',
+    logo: '/logos/m.e.jpg',
     points: [
       'I was employee #18 and firmware guy #2; this was my first startup experience',
       'Have you ever heard "We run as fast as we can, just to stay at the same spot? ". Well, we did run fast.',
@@ -49,15 +52,24 @@ export const experience: CVEntry[] = [
   {
     title: 'Software Engineer',
     place: 'Ocado Technology, United Kingdom',
+    logo: '/logos/ocado.svg',
     period: '2018 – 2022',
     points: [
-      'I made robots pick groceries',
+      '[I made robots pick groceries](https://youtu.be/e31UqBT5bKE?si=S4iWUNA09SiEY6Z3)',
       'This was immensely formative experience, the robotics department I joined was the smoothest running group I had ever worked with',
       'In the pre-AI era, clean code was paramount and my seniors knew how to deliver it; I watched carefully',
       'FAIL FAST! was our motto. Yes, this is where I learned all about TDD - we actually did it here',
-      'How do you fail fast if your bug shows up only once in a while? You make them run in a big simulation.',
+      'How do you fail fast if your bug shows up only once in a while? You make the bots run in a simulation.',
       'What if the simulation cannot yet capture the bug? You make a staging environment where you watch the robots crash',
-      'I shipped new code every week, every week it got put on our testing fleet of robots',
+      'I shipped new fixes or features every week. And every week they ran on the staging fleet or robots',
+      'In a fleet of 1000s of robots, every one of them produced about 1GB of data every hour',
+      'I had to learn some SWL query writing tricks, to find out of a how well is the FW behaving. Data was quick to show us if an issue was a \
+      hardware-caused outlier or a software bug',
+      'Despite solving hard problems around robot actuation and sensing, the code I am most proud of is NOT being run on the robots themeselves.\
+      It is a small piece of code that helped everyone debug much faster. Our java bot simulator needed a process ID of the firmare, if we wanted to run\
+      and debug our FW while running a bot simulator. I made sure that we did not have to copy paste that ID manually, saving a few seconds each time \
+      someone hit debug. By the time I was leaving the company, most of the people in the department (50 odd people) did not know how to attach simulator to the firmware\
+      manually, because they never had to.'
       // 'With over 10k robots running around, '
     ],
   },
