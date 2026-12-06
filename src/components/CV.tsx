@@ -35,14 +35,33 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
               )}
             </div>
             <div>
-              <p className="font-medium">{entry.title}</p>
-              <p className="text-neutral-600">{entry.place}</p>
+              <p className="text-lg font-bold">{entry.title}</p>
+              <p className="whitespace-pre-line font-semibold text-neutral-800">{entry.place}</p>
               {entry.points && (
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-600">
                   {entry.points.map((point) => (
                     <li key={point}>{withLinks(point)}</li>
                   ))}
                 </ul>
+              )}
+              {entry.parts && (
+                // Smaller blocks inside the entry, e.g. one per semester.
+                <div className="mt-3 space-y-3">
+                  {entry.partsHeading && <p className="text-neutral-800 underline">{entry.partsHeading}</p>}
+                  {entry.parts.map((part) => (
+                    <div key={part.heading}>
+                      <p className="text-neutral-800 font-semibold">{part.heading}</p>
+                      {part.label && <p className="text-sm text-neutral-500">{part.label}</p>}
+                      {part.points && (
+                        <ul className="mt-1 list-disc space-y-1 pl-5 text-neutral-600">
+                          {part.points.map((point) => (
+                            <li key={point}>{withLinks(point)}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           </li>

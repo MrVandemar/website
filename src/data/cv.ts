@@ -4,6 +4,15 @@ export type CVEntry = {
   period: string; // e.g. '2021 – now'
   points?: string[]; // optional: a few short bullet points. Links: '[link text](https://...)'
   logo?: string; // optional: a picture shown under the dates. Put the file in public/logos/ and write '/logos/name.png'
+  partsHeading?: string; // optional: a line shown above the parts, e.g. 'Semesters:'
+  parts?: CVPart[]; // optional: smaller blocks inside one entry, e.g. the semesters of a degree
+};
+
+// One block inside an entry: a small heading with its own bullet points.
+export type CVPart = {
+  label?: string; // optional: a short tag shown before the heading, e.g. '4th'
+  heading: string; // e.g. 'Master thesis at Airbus D&S, Germany'
+  points?: string[]; // same as above: bullet points, links allowed
 };
 
 
@@ -73,15 +82,109 @@ export const experience: CVEntry[] = [
       // 'With over 10k robots running around, '
     ],
   },
+  {
+    title: ' A mix of short internships or contract roles',
+    place: '',
+    period: '2014-2018',
+    parts : [
+      {
+        label: 'Airbus, UK',
+        heading: 'Mars rover locomotion deployment algorithm',
+        points: [
+          'I was working with an engineering mode of mars rover',
+           'I was moving the rover from stoved position to up position, solving actuator opsitions for \
+          different leg geometries']
+      },
+      {
+        label: 'Ublox, Finland',
+        heading: 'GNSS Firmware',
+        points: [
+          'I fixed my first bug in C production codebase (it was a signed variable overflow to negative value)',
+          'I released a new version of a protocol spec',
+        ]
+      },
+      {
+        label: 'Space Systems Finland, Finland',
+        heading: 'GAIA space observatory - Added Value Interface',
+        points: [
+          'I wrote unit tests for a python script',
+          'The script was generating asteroid taxonomy and geometry',
+        ]
+      },
+
+      {
+        label: 'Technical University Vienna, Austria',
+        heading: 'CFD post-processing',
+        points: [
+          'A large CFD dataset was crashing a python library',
+          'I found the memory leak in the underlying C++ lib and fixed it',
+        ]
+      },
+
+       {
+        label: 'Tampere University, Finland',
+        heading: 'GPU accelerated signal processing',
+        points: [
+          'Raspberry was released, and it was just becoming a thing',
+          'I implemented a program that could perform matrix multiplication on its GPU',
+          'This was helpful for image recognision algorithms',
+        ]
+      }
+    ]
+  }
 ];
 
 export const education: CVEntry[] = [
   {
-    title: 'I am working on this section',
-    place: '',
-    period: '',
+    title: 'Joint Master Programme in Space Science and Technology',
+    place: 'Germany, Sweden, Finland',
+    period: '2015 - 2017',
+    partsHeading: 'Semesters:',
+    // Newest first, like the rest of the CV.
+    parts: [
+      {
+        label: '4th semester',
+        heading: 'Master thesis at Airbus D&S, Germany',
+        points: ['Simscape Simulink', 'Multibody simulation of a Eurofighter Typhoon nose landing gear'],
+      },
+      {
+        label: '3rd semester',
+        heading: 'Aalto University, Helsinki, Finland',
+        points: ['Robotics', 'Reinforcement learning', 'System identification and simulation'],
+      },
+      {
+        label: '2nd semester',
+        heading: 'Luleå University of Technology, Kiruna Space Campus, Sweden',
+        points: [
+          'Electrical design in space',
+          'Spacecraft environment interactions',
+          'Optics and Radar cold plasma observations',
+        ],
+      },
+      {
+        label: '1st semester',
+        heading: 'Julius-Maximilians-University of Würzburg, Germany',
+        points: [
+          'Spacecraft system design',
+          'Space dynamics',
+          'Attitude control',
+          'Embedded real time operating systems',
+        ],
+      },
+    ],
   },
+  {
+    title: 'Bachelor\'s degree in Industrial Informatics',
+    place: 'Slovak University of Technology',
+    period: '2012-2015',
+    points: [
+      'Robotics and cybernetics',
+      'Control theory - PID design and implementation',
+      'Automation',
+      'Sensing',
+    ]
+  }
 ];
 
 // Short words or phrases, shown as small tags.
-export const skills: string[] = ['C', 'C++', 'Python', 'CI/CD', 'Embedded', 'ESP32', 'IoT', 'AWS', 'QP/C', 'React', 'Linux', 'Bash', 'Java'];
+export const skills: string[] = ['C', 'C++', 'Python', 'CI/CD', 'Embedded', 'ESP32', 'IoT', 'AWS', 'QP/C', 'Matlab', 'Simulink', 'React', 'Linux', 'Bash', 'Java'];
