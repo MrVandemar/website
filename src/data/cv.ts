@@ -1,18 +1,17 @@
 export type CVEntry = {
-  title: string; // your role, or the degree / course name
-  place: string; // company, school, ...
-  period: string; // e.g. '2021 – now'
-  points?: string[]; // optional: a few short bullet points. Links: '[link text](https://...)'
-  logo?: string; // optional: a picture shown under the dates. Put the file in public/logos/ and write '/logos/name.png'
-  partsHeading?: string; // optional: a line shown above the parts, e.g. 'Semesters:'
-  parts?: CVPart[]; // optional: smaller blocks inside one entry, e.g. the semesters of a degree
+  title: string; 
+  place: string; 
+  period: string; 
+  points?: string[]; 
+  logo?: string; 
+  partsHeading?: string;
+  parts?: CVPart[]; 
 };
 
-// One block inside an entry: a small heading with its own bullet points.
 export type CVPart = {
-  label?: string; // optional: a short tag shown before the heading, e.g. '4th'
-  heading: string; // e.g. 'Master thesis at Airbus D&S, Germany'
-  points?: string[]; // same as above: bullet points, links allowed
+  label?: string; 
+  heading: string; 
+  points?: string[]; 
 };
 
 
@@ -24,13 +23,13 @@ export const experience: CVEntry[] = [
     logo: '/logos/UniversalInstruments.PNG',
     points: [
       'I joined the ranks as a software engineer, helping deliver on a massive task of rewriting\
-      30 years old real time operating system.\
+      30 years old real time operating system for [SMT machines](https://youtu.be/c8cY42-qMcM?si=vIBOFLk2VIuRedUB)\
       Imagine 40 threads talking over a single VME bus. After this architecture had gone straight into the bin,\
       we decided to build a modern multi-process system, with well-encapsulated actors and, I kid you not,\
       with tests.',
       'Just after my probation period ended, our project manager gave us a goodbye, and I took his seat.',
       'It was tough: our team did not have a road map, a plan or know-how of how the old system works',
-      'I learned to operate [the machine](https://youtu.be/c8cY42-qMcM?si=vIBOFLk2VIuRedUB) with the old OS and brought the know-how back to the team',
+      'I learned to operate with the old OS and brought the know-how back to the team',
       'Now the real task begins - we have the Linux architecture, I plan the entire work breakdown for all of the features',
       'I made a little Jira planning tool to solve planning forever, so that I can come back to code',
       'Now that we write skills, and AI writes code, it is more important than ever to spend time understanding code changes\
@@ -140,7 +139,6 @@ export const education: CVEntry[] = [
     place: 'Germany, Sweden, Finland',
     period: '2015 - 2017',
     partsHeading: 'Semesters:',
-    // Newest first, like the rest of the CV.
     parts: [
       {
         label: '4th semester',
@@ -185,6 +183,12 @@ export const education: CVEntry[] = [
     ]
   }
 ];
+
+// A few sentences shown at the top of the CV, next to the download button.
+// Leave it as '' to hide it.
+export const summary =
+  'Embedded software engineer and team lead with a background in robotics and space technology. \
+I have shipped firmware for robot fleets and IoT devices. I am currently developing a state of the art surface mount technology.';
 
 // Short words or phrases, shown as small tags.
 export const skills: string[] = ['C', 'C++', 'Python', 'CI/CD', 'Embedded', 'ESP32', 'IoT', 'AWS', 'QP/C', 'Matlab', 'Simulink', 'React', 'Linux', 'Bash', 'Java'];

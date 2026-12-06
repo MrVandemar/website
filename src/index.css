@@ -5,3 +5,9 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Page size and margins when the CV is printed or saved as a PDF. */
+@page {
+  size: A4;
+  margin: 15mm;
+}

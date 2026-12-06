@@ -43,7 +43,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white text-neutral-900">
-      <nav className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
+      <nav className="print:hidden sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
         <ul className="mx-auto flex max-w-5xl justify-center gap-2 px-4 py-3 text-sm">
           <li>
             <a href="#" className={`${navLink} ${page ? 'text-neutral-600' : 'text-neutral-900'}`}>
@@ -70,10 +70,9 @@ function App() {
         </ul>
       </nav>
 
-      <main className="mx-auto max-w-5xl px-4 py-16">
+      <main className="mx-auto max-w-5xl px-4 py-16 print:p-0">
         {page ? (
           <>
-            <h1 className="mb-12 text-3xl font-semibold">{page.title}</h1>
             {page.content}
           </>
         ) : (
@@ -84,7 +83,7 @@ function App() {
               <p className="mx-auto mt-6 max-w-prose text-left leading-relaxed text-neutral-500">
                 I've always liked making things. I have also always liked unmaking them, so that I can
                 re-make them. I think it all started with watching my grandfather fix big industrial
-                machines. For various reasons, I was afraid of showing people what I liked. But more recently,
+                washing machines. For various reasons, I was afraid of showing people what I liked. But more recently,
                 I've found that building something in public is the greatest gift to others and to yourself. So I say,
                 build, write, sing or design! And shout about it to the world.
               </p>

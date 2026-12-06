@@ -1,4 +1,14 @@
-import { experience, education, skills, type CVEntry } from '../data/cv';
+import { Download } from 'lucide-react';
+import { experience, education, skills, summary, type CVEntry } from '../data/cv';
+
+// Opens the browser's print window, where "Save as PDF" turns this page into a PDF.
+// The tab title becomes the suggested file name, so it is changed while the print window is open.
+function savePdf() {
+  const oldTitle = document.title;
+  document.title = 'CV_Terkovic';
+  window.addEventListener('afterprint', () => (document.title = oldTitle), { once: true });
+  window.print();
+}
 
 // Turns text like 'operate [the machine](https://example.com)' into text with a clickable link.
 function withLinks(text: string) {
@@ -23,10 +33,10 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
 
   return (
     <div>
-      <h3 className="mb-4 font-medium">{heading}</h3>
+      <h3 className="mb-4 break-after-avoid font-medium">{heading}</h3>
       <ul className="space-y-8 border-l border-neutral-200 pl-6">
         {entries.map((entry) => (
-          <li key={entry.title + entry.place} className="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-6">
+          <li key={entry.title + entry.place} className="break-inside-avoid sm:grid sm:grid-cols-[9rem_1fr] sm:gap-6">
             <div>
               <p className="text-sm text-neutral-500">{entry.period}</p>
               {entry.logo && (
@@ -74,6 +84,26 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
 function CVPage() {
   return (
     <div className="space-y-12">
+      {/* Name, key facts and summary on the left, download button on the right.
+          They are one block, so the big gap between page sections does not split them up. */}
+      <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+        <div className="space-y-3">
+          <div>
+            <p className="text-2xl font-bold">Richard Terkovic</p>
+            <p className="text-sm text-neutral-500">8 years experience · Right to work: EU &amp; UK</p>
+          </div>
+          {summary && <p className="max-w-prose text-neutral-600">{summary}</p>}
+        </div>
+        {/* The button is hidden in the PDF itself; the summary stays. */}
+        <button
+          type="button"
+          onClick={savePdf}
+          className="flex shrink-0 items-center gap-2 self-end border border-neutral-200 px-4 py-2 text-sm text-neutral-600 transition-colors hover:bg-accent-hover hover:text-neutral-900 active:bg-accent-click print:hidden sm:self-auto"
+        >
+          <Download size={16} />
+          Download PDF
+        </button>
+      </div>
 
       {skills.length > 0 && (
         <div>
