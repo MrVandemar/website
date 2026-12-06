@@ -90,7 +90,7 @@ export const experience: CVEntry[] = [
         label: 'Airbus, UK',
         heading: 'Mars rover locomotion deployment algorithm',
         points: [
-          'I was working with an engineering mode of mars rover',
+          'I was working with an engineering model of mars rover',
            'I was moving the rover from stoved position to up position, solving actuator opsitions for \
           different leg geometries']
       },
@@ -124,7 +124,7 @@ export const experience: CVEntry[] = [
         label: 'Tampere University, Finland',
         heading: 'GPU accelerated signal processing',
         points: [
-          'Raspberry was released, and it was just becoming a thing',
+          'Raspberry PI was released, and it was just becoming a thing',
           'I implemented a program that could perform matrix multiplication on its GPU',
           'This was helpful for image recognision algorithms',
         ]
