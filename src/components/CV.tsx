@@ -141,7 +141,7 @@ function CVPage() {
         <div className="space-y-3">
           <div>
             <p className="text-2xl font-bold">Richard Terkovic</p>
-            <p className="text-sm text-neutral-500">8 years of experience · Right to work: EU &amp; UK</p>
+            <p className="text-sm text-neutral-500">9 years of experience · Right to work: EU &amp; UK</p>
           </div>
           {summary && <p className="max-w-prose text-neutral-600">{summary}</p>}
         </div>

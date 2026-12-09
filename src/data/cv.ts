@@ -24,13 +24,13 @@ export const experience: CVEntry[] = [
     period: '2025 - now',
     logo: '/logos/UniversalInstruments.PNG',
     bullets: [
-      'Rewriting a 30-year-old real-time OS for [SMT machines](https://youtu.be/c8cY42-qMcM?si=vIBOFLk2VIuRedUB) into a modern multi-process Linux architecture.',
-      'Took over project leadership shortly after joining as a software engineer.',
-      'Learned the legacy OS and transferred the know-how to the team.',
-      'Plan the work breakdown for all features of the new system.',
-      'Built an internal Jira planning tool.',
-      'Keep the team aligned on what each PR delivers in an AI-assisted workflow.',
-      'Set up the team’s first self-hosted CI/CD pipeline.',
+      'Took over project ownership from the previous project manager',
+      'Rewriting the OS for this [SMT machine](https://youtu.be/c8cY42-qMcM?si=vIBOFLk2VIuRedUB)',
+      'Roadmapping and delegating',
+      'Multi-process real-time Linux (RedHawk)',
+      'C, C++',
+      'CI/CD: Bamboo',
+      'Writing custom AI skills and agents'
     ],
     points: [
       'I joined the ranks as a software engineer, helping deliver a massive task: rewriting\
@@ -54,23 +54,27 @@ export const experience: CVEntry[] = [
     period: '2023 - 2025',
     logo: '/logos/m.e.jpg',
     bullets: [
-      'Firmware engineer #2 (employee #18) at a smart wall socket IoT startup.',
-      'Moved the device firmware to AWS IoT ahead of the Google IoT shutdown, with redundancy around OTA updates.',
-      'Updated the whole device fleet to the new firmware.',
-      'Split the codebase into shared business logic and hardware layers to support three devices.',
-      'Set up a CI/CD pipeline to keep the codebase regression-free.',
-      'Owned firmware releases under business pressure, including late-night debugging.',
+      '[Smart socket](https://youtu.be/vUNtPMAW2XI?si=dcuRpmQ0HhlYEEmS) measuring and managing energy',
+      'ESP32, RTOS, Embedded C, SPI, I2C, MQTT',
+      'Migrated from Google IoT to AWS IoT',
+      'Implemented telemetry backfill after Wi-Fi drops',
+      'Created a hardware-agnostic business logic layer',
+      'Migrated from Bitbucket to GitLab CI/CD',
+      'JTAG, oscilloscope'
     ],
     points: [
       'I was employee #18 and firmware guy #2; this was my first startup experience.',
       'Have you ever heard "We run as fast as we can just to stay in the same place"? Well, we did run fast.',
       'I joined around the time when Google planned to shut down its IoT services. This is bad news when your product \
-      is a smart wall socket using IoT services to talk with the world.',
+      is a [smart wall socket](https://youtu.be/vUNtPMAW2XI?si=dcuRpmQ0HhlYEEmS) using IoT services to talk with the world.',
       'I shipped firmware using the AWS IoT library, along with redundancy measures around the over-the-air (OTA) update feature.',
       'We updated the fleet and lived to see successful investment rounds.',
       'With more investors, we expanded our HW product line. We had not one but three different devices!',
       'I separated parts of the code into common business logic and hardware layer components.',
       'I set up a CI/CD pipeline for us; I just like having a regression-free codebase.',
+      'Once we had a large enough client base and the power usage data started getting interesting, I had to make sure Wi-Fi \
+      drops would not cause missing telemetry. The device had to slowly backfill telemetry from the periods when it was offline. \
+      If the data is missing, it is hard to convince customers that the product is working!',
       'This was the closest I have been to business pressure, taking on the huge responsibility of shipping FW when it was needed, \
       sometimes debugging and fixing weird segfaults late into the night.',
       'I still miss the team.'
@@ -81,11 +85,13 @@ export const experience: CVEntry[] = [
     place: 'Ocado Technology, United Kingdom',
     logo: '/logos/ocado.svg',
     bullets: [
-      'Developed firmware for [grocery-picking robots](https://youtu.be/e31UqBT5bKE?si=S4iWUNA09SiEY6Z3).',
-      'Practised TDD and clean code in a fail-fast team.',
-      'Shipped fixes and features weekly, tested in simulation and on a staging robot fleet.',
-      'Analysed fleet data (about 1 GB per robot per hour, thousands of robots) with SQL to tell hardware outliers from software bugs.',
-      'Automated attaching the robot simulator to the firmware for debugging, used by the ~50-person department.',
+      'Developed high-reliability firmware for [grocery-picking robots](https://youtu.be/e31UqBT5bKE?si=S4iWUNA09SiEY6Z3)',
+      'Robotics: sensing and actuation',
+      'C, Java, C++, BigQuery',
+      'SPI, I2C, CAN bus',
+      'Out-of-hours support for on-site eng-ops',
+      'Fleet data analysis',
+      'New hardware de-risking and integration',
     ],
     period: '2018 - 2022',
     points: [
@@ -164,6 +170,7 @@ export const education: CVEntry[] = [
     place: 'Germany, Sweden, Finland',
     period: '2015 - 2017',
     partsHeading: 'Semesters:',
+    logo: 'logos/spacemaster.png',
     parts: [
       {
         label: '4th semester',
@@ -199,8 +206,9 @@ export const education: CVEntry[] = [
   },
   {
     title: 'Bachelor\'s degree in Industrial Informatics',
-    place: 'Slovak University of Technology',
+    place: 'Faculty of Electrical Engineering and Information Technology of Slovak Technical University, Slovakia',
     period: '2012 - 2015',
+    logo: 'logos/FEISTU.png',
     points: [
       'Robotics and cybernetics',
       'Control theory - PID design and implementation',
@@ -214,7 +222,7 @@ export const education: CVEntry[] = [
 // Leave it as '' to hide it.
 export const summary =
   'Embedded software engineer and team lead with a background in robotics and space technology. \
-I have shipped firmware for robot fleets and IoT devices. I am currently developing a real-time OS for a state-of-the-art surface mount technology.';
+I have shipped firmware for robot fleets and IoT devices. I am currently developing a real-time OS for high-speed pick-and-place machines that assemble circuit boards.';
 
 // Short words or phrases, shown as small tags.
-export const skills: string[] = ['C', 'C++', 'Python', 'CI/CD', 'Embedded', 'ESP32', 'IoT', 'AWS', 'QP/C', 'Matlab', 'Simulink', 'React', 'Linux', 'Bash', 'Java'];
+export const skills: string[] = ['C', 'C++', 'Python', 'CI/CD', 'Embedded', 'SPI', 'I2C', 'CAN bus', 'ESP32', 'IoT', 'AWS', 'QP/C', 'Matlab', 'Simulink', 'React', 'Linux', 'Bash', 'Java'];
