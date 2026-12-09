@@ -6,10 +6,24 @@ const PHOTOS_URL = (import.meta.env.VITE_PHOTOS_URL ?? '/photos/analog').replace
 
 type Photo = { src: string; name: string };
 
+// How many photo columns fit on the screen: 1 on phones, 2 from 640px wide, 3 from 1024px wide
+// (the same widths as Tailwind's `sm` and `lg`). Updates when the window is resized.
+function useColumnCount() {
+  const count = () => (window.matchMedia('(min-width: 1024px)').matches ? 3 : window.matchMedia('(min-width: 640px)').matches ? 2 : 1);
+  const [columns, setColumns] = useState(count);
+  useEffect(() => {
+    const onResize = () => setColumns(count());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return columns;
+}
+
 function Gallery() {
   const [photos, setPhotos] = useState<Photo[] | null>(null);
   const [error, setError] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
+  const columnCount = useColumnCount();
 
   useEffect(() => {
     fetch(`${PHOTOS_URL}/photos.json`)
@@ -51,20 +65,24 @@ function Gallery() {
 
   return (
     <>
-      <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
-        {photos.map((photo, i) => (
-          <button
-            key={photo.src}
-            onClick={() => setOpen(i)}
-            className="mb-4 block w-full break-inside-avoid overflow-hidden"
-          >
-            <img
-              src={photo.src}
-              alt={photo.name}
-              loading="lazy"
-              className="w-full transition-opacity hover:opacity-80"
-            />
-          </button>
+      {/* Photos are dealt into the columns in turn, like cards: 1st photo left, 2nd middle, 3rd right,
+          4th left again. So the order reads left to right, row by row, while each photo keeps its own height. */}
+      <div className="flex gap-4">
+        {Array.from({ length: columnCount }, (_, column) => (
+          <div key={column} className="flex min-w-0 flex-1 flex-col gap-4">
+            {photos.map((photo, i) =>
+              i % columnCount === column ? (
+                <button key={photo.src} onClick={() => setOpen(i)} className="block w-full overflow-hidden">
+                  <img
+                    src={photo.src}
+                    alt={photo.name}
+                    loading="lazy"
+                    className="w-full transition-opacity hover:opacity-80"
+                  />
+                </button>
+              ) : null
+            )}
+          </div>
         ))}
       </div>
 
