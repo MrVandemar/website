@@ -24,4 +24,10 @@ export const projects: Project[] = [
     description: 'This is a script run by cron, which works out how much money I can spend today. It uses a bank aggregator\'s API to get the data, and ntfy to send a notification to my phone.',
     link: 'https://github.com/MrVandemar/bankapi',
   },
+  {
+    title: 'Automated CFD and stock trading script',
+    description: 'I always thought that making trades and investing by hand was not the right way to do it. Only once I started looking around the scene, I found out that not only was I \
+    quite late to this game, but that the majority of all trades today are done programmatically. It\'s still fun to try out my own strategies with paper trading. There are brokers out there that will \
+    let you trade through their API.',
+  }
 ];

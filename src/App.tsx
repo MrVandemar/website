@@ -83,8 +83,8 @@ function App() {
               <p className="mx-auto mt-6 max-w-prose text-left leading-relaxed text-neutral-500">
                 I've always liked making things. I have also always liked unmaking them, so that I can
                 re-make them. I think it all started with watching my grandfather fix big industrial
-                washing machines. For various reasons, I was afraid of showing people what I liked. But more recently,
-                I've found that building something in public is the greatest gift to others and to yourself. So I say,
+                washing machines. Growing up, I was not encouraged to express what I like or don't like. However,
+                I've found that any form of expression, such as building something in public, is the greatest gift to others and to yourself. So I say,
                 build, write, sing or design! And shout about it to the world.
               </p>
             </header>
