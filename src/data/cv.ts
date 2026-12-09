@@ -2,7 +2,8 @@ export type CVEntry = {
   title: string; 
   place: string; 
   period: string; 
-  points?: string[]; 
+  points?: string[]; // story mode: the longer, personal version
+  bullets?: string[]; // bullet point mode: short, CV-style lines. If missing, `points` is shown instead.
   logo?: string; 
   partsHeading?: string;
   parts?: CVPart[]; 
@@ -12,6 +13,7 @@ export type CVPart = {
   label?: string; 
   heading: string; 
   points?: string[]; 
+  bullets?: string[]; // same as in CVEntry: shown in bullet point mode, falls back to `points`
 };
 
 
@@ -21,6 +23,15 @@ export const experience: CVEntry[] = [
     place: 'Universal Instruments (Delta Electronics), Slovakia',
     period: '2025 - now',
     logo: '/logos/UniversalInstruments.PNG',
+    bullets: [
+      'Rewriting a 30-year-old real-time OS for [SMT machines](https://youtu.be/c8cY42-qMcM?si=vIBOFLk2VIuRedUB) into a modern multi-process Linux architecture.',
+      'Took over project leadership shortly after joining as a software engineer.',
+      'Learned the legacy OS and transferred the know-how to the team.',
+      'Plan the work breakdown for all features of the new system.',
+      'Built an internal Jira planning tool.',
+      'Keep the team aligned on what each PR delivers in an AI-assisted workflow.',
+      'Set up the team’s first self-hosted CI/CD pipeline.',
+    ],
     points: [
       'I joined the ranks as a software engineer, helping deliver a massive task: rewriting\
       a 30-year-old real-time operating system for [SMT machines](https://youtu.be/c8cY42-qMcM?si=vIBOFLk2VIuRedUB).\
@@ -42,6 +53,14 @@ export const experience: CVEntry[] = [
     place: 'Measurable Energy, United Kingdom',
     period: '2023 - 2025',
     logo: '/logos/m.e.jpg',
+    bullets: [
+      'Firmware engineer #2 (employee #18) at a smart wall socket IoT startup.',
+      'Moved the device firmware to AWS IoT ahead of the Google IoT shutdown, with redundancy around OTA updates.',
+      'Updated the whole device fleet to the new firmware.',
+      'Split the codebase into shared business logic and hardware layers to support three devices.',
+      'Set up a CI/CD pipeline to keep the codebase regression-free.',
+      'Owned firmware releases under business pressure, including late-night debugging.',
+    ],
     points: [
       'I was employee #18 and firmware guy #2; this was my first startup experience.',
       'Have you ever heard "We run as fast as we can just to stay in the same place"? Well, we did run fast.',
@@ -61,6 +80,13 @@ export const experience: CVEntry[] = [
     title: 'Software Engineer',
     place: 'Ocado Technology, United Kingdom',
     logo: '/logos/ocado.svg',
+    bullets: [
+      'Developed firmware for [grocery-picking robots](https://youtu.be/e31UqBT5bKE?si=S4iWUNA09SiEY6Z3).',
+      'Practised TDD and clean code in a fail-fast team.',
+      'Shipped fixes and features weekly, tested in simulation and on a staging robot fleet.',
+      'Analysed fleet data (about 1 GB per robot per hour, thousands of robots) with SQL to tell hardware outliers from software bugs.',
+      'Automated attaching the robot simulator to the firmware for debugging, used by the ~50-person department.',
+    ],
     period: '2018 - 2022',
     points: [
       '[I made robots pick groceries](https://youtu.be/e31UqBT5bKE?si=S4iWUNA09SiEY6Z3)',

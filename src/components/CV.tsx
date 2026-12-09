@@ -1,4 +1,5 @@
-import { Download } from 'lucide-react';
+import { useState } from 'react';
+import { BookOpen, Download, List } from 'lucide-react';
 import { experience, education, skills, summary, type CVEntry } from '../data/cv';
 
 // Opens the browser's print window, where "Save as PDF" turns this page into a PDF.
@@ -26,9 +27,56 @@ function withLinks(text: string) {
   });
 }
 
+// The two ways to read the CV: 'story' is the longer, personal version, 'bullets' the short CV-style one.
+type Mode = 'story' | 'bullets';
+
+// In bullet point mode, use the short lines if there are any, otherwise the story lines.
+function linesFor(item: { points?: string[]; bullets?: string[] }, mode: Mode) {
+  return mode === 'bullets' ? (item.bullets ?? item.points) : item.points;
+}
+
+// A big switch with two halves. A coloured block slides under whichever half is chosen.
+function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => void }) {
+  const options = [
+    { value: 'story' as const, label: 'Give me the story !', icon: <BookOpen size={18} /> },
+    { value: 'bullets' as const, label: 'I want the headlines', icon: <List size={18} /> },
+  ];
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label="How to show the CV"
+      className="relative mx-auto grid w-full max-w-md grid-cols-2 border border-neutral-200 print:hidden"
+    >
+      {/* The sliding block. It covers the left half, and moves right for bullet point mode. */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-y-0 left-0 w-1/2 bg-accent-click transition-transform duration-300 ease-out ${
+          mode === 'bullets' ? 'translate-x-full' : ''
+        }`}
+      />
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          role="radio"
+          aria-checked={mode === option.value}
+          onClick={() => onChange(option.value)}
+          className={`relative flex items-center justify-center gap-2 py-3 text-base transition-colors ${
+            mode === option.value ? 'text-neutral-900' : 'text-neutral-500 hover:text-neutral-900'
+          }`}
+        >
+          {option.icon}
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // One group of entries (e.g. Experience). The date (and logo, if there is one) sits in a narrow
 // left column on wider screens and above the title on phones.
-function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] }) {
+function Timeline({ heading, entries, mode }: { heading: string; entries: CVEntry[]; mode: Mode }) {
   if (entries.length === 0) return null;
 
   return (
@@ -47,9 +95,9 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
             <div>
               <p className="text-lg font-bold">{entry.title}</p>
               <p className="whitespace-pre-line font-semibold text-neutral-800">{entry.place}</p>
-              {entry.points && (
+              {linesFor(entry, mode) && (
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-600">
-                  {entry.points.map((point) => (
+                  {linesFor(entry, mode)?.map((point) => (
                     <li key={point}>{withLinks(point)}</li>
                   ))}
                 </ul>
@@ -62,9 +110,9 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
                     <div key={part.heading}>
                       <p className="text-neutral-800 font-semibold">{part.heading}</p>
                       {part.label && <p className="text-sm text-neutral-500">{part.label}</p>}
-                      {part.points && (
+                      {linesFor(part, mode) && (
                         <ul className="mt-1 list-disc space-y-1 pl-5 text-neutral-600">
-                          {part.points.map((point) => (
+                          {linesFor(part, mode)?.map((point) => (
                             <li key={point}>{withLinks(point)}</li>
                           ))}
                         </ul>
@@ -82,6 +130,9 @@ function Timeline({ heading, entries }: { heading: string; entries: CVEntry[] })
 }
 
 function CVPage() {
+  // Starts in story mode. The PDF download prints whichever mode is showing.
+  const [mode, setMode] = useState<Mode>('story');
+
   return (
     <div className="space-y-12">
       {/* Name, key facts and summary on the left, download button on the right.
@@ -105,6 +156,8 @@ function CVPage() {
         </button>
       </div>
 
+      <ModeSwitch mode={mode} onChange={setMode} />
+
       {skills.length > 0 && (
         <div>
           <h3 className="mb-4 font-medium">Skillset</h3>
@@ -118,10 +171,8 @@ function CVPage() {
         </div>
       )}
 
-      <Timeline heading="Experience" entries={experience} />
-      <Timeline heading="Education" entries={education} />
-
-      
+      <Timeline heading="Experience" entries={experience} mode={mode} />
+      <Timeline heading="Education" entries={education} mode={mode} />
     </div>
   );
 }
